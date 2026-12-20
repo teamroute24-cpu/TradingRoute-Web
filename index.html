@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TradingRoute</title>
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="description" content="วิเคราะห์ข่าวเศรษฐกิจ Forex ทุกวัน ปฏิทินข่าว และช่องทางติดต่อ">
+<!-- นับผู้เข้าชม: Google Tag Manager + Consent Mode (ไม่เก็บคุกกี้จนกว่าผู้ใช้กดยอมรับ) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 });
+  try { if (localStorage.getItem("tr-consent") === "granted") gtag("consent", "update", { analytics_storage: "granted" }); } catch (e) {}
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5XVS3HP2');</script>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F3F5FA; --surface:#FFFFFF; --raise:#EEF2FA; --fg:#0E1A33; --muted:#56637E; --line:#D7DEEC;
+  --gold:#A7801F; --gold-ink:#FFFFFF; --high:#C93A32; --med:#C26A12;
+  --display:"Prompt","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai","Prompt",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.hero{padding-block:40px 24px;display:grid;justify-items:center;text-align:center;gap:10px}
+.logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 2px 10px rgba(14,26,51,.12)}
+.hero h1{font-size:clamp(28px,5vw,40px)}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+.tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+.links{display:grid;gap:12px;max-width:520px;margin:0 auto;width:100%}
+.lk{box-shadow:0 1px 2px rgba(14,26,51,.06);display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.lk:hover{border-color:var(--gold)}
+.lk.primary{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.lk i{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-family:var(--display);font-size:13px}
+.lk div{flex:1;min-width:0}
+.lk strong{display:block;font-family:var(--display);font-weight:600}
+.lk small{opacity:.8;font-size:13px}
+.lk .arr{font-size:18px;opacity:.7}
+
+section{margin-top:44px;display:grid;gap:16px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+h2{font-size:24px}
+.date{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+.car{position:relative;width:100%;max-width:400px;justify-self:center;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:1/1;width:100%;display:block;overflow:hidden;background:var(--raise)}
+.slide .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);max-width:none;object-fit:cover;filter:blur(20px) brightness(.9);opacity:.6}
+.slide .fg{position:relative;width:100%;height:100%;object-fit:contain}
+.car .nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--fg);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(14,26,51,.2)}
+.car .prev{left:8px}.car .next{right:8px}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--gold);width:20px;border-radius:4px}
+.plist{display:grid;gap:20px;width:100%;max-width:520px;justify-self:center;margin:0 auto}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;scroll-margin-top:16px}
+.pc img{width:100%;height:auto;background:var(--raise)}
+.pc .bd{padding:16px 18px;display:grid;gap:8px}
+.pc h3{font-size:20px}
+.pc .until{font-family:var(--mono);font-size:13px;color:var(--high);font-weight:500}
+.pc .det{margin:0;white-space:pre-line;color:var(--fg);font-size:15px}
+.pc .cta{justify-self:start;display:inline-block;background:var(--gold);color:var(--gold-ink);text-decoration:none;font-family:var(--display);font-weight:600;padding:10px 22px;border-radius:999px}
+.pc.hl{outline:2px solid var(--gold);outline-offset:2px}
+
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.brief .sum{margin:0;font-size:17px}
+.watch{display:grid;gap:10px}
+.w{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;background:var(--raise);border-radius:10px;border-left:4px solid var(--high)}
+.w.medium{border-left-color:var(--med)}
+.w .t{font-family:var(--mono);font-size:14px;color:var(--gold);grid-row:span 2}
+.w b{font-family:var(--display);font-weight:600}
+.w p{margin:0;color:var(--muted);font-size:14px;min-width:0}
+.by{font-size:13px;color:var(--muted)}
+
+.cal{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);min-height:600px}
+.lfilters{display:flex;gap:8px;flex-wrap:wrap}
+.lfilters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:4px 12px;border-radius:999px;cursor:pointer}
+.lfilters button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.llist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.llist li{border-top:1px solid var(--line)}
+.llist summary{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:12px 16px;cursor:pointer;list-style:none}
+.llist summary::-webkit-details-marker{display:none}
+.llist summary::after{content:"▾";grid-column:3;grid-row:1 / span 2;align-self:center;color:var(--muted);transition:transform .15s}
+.llist details[open] summary::after{transform:rotate(180deg)}
+.llist details[open] summary{background:var(--raise)}
+.llist summary:hover .lh{color:var(--gold)}
+.llist .lh{grid-column:2;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.llist .lm{grid-column:2}
+.llist .lb2{padding:4px 16px 14px calc(16px + 3.2em + 12px);display:grid;gap:6px;background:var(--raise)}
+.llist .lb2 p{margin:0;font-size:14px;line-height:1.7;max-width:70ch}
+.llist .lb2 .cr{font-size:12px;color:var(--muted)}
+.llist .lb2 .cr a{color:var(--gold)}
+@media (max-width:480px){.llist .lb2{padding-left:16px}}
+.llist li:first-child{border-top:0}
+.llist li.sep{display:block;padding:0}
+.llist .lt{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:span 2;padding-top:2px;min-width:3.2em}
+.llist .lm{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.llist .new{font-size:11px;font-weight:700;color:var(--high)}
+.llist .daysep{display:block;padding:6px 16px;background:var(--raise);font-size:12px;font-weight:600;color:var(--muted)}
+.lmore{justify-self:center;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 16px;border-radius:999px;cursor:pointer}
+.quote{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:4px 8px;min-height:96px}
+
+.stale{margin:0;justify-self:start;font-size:13px;font-weight:600;color:var(--med);background:color-mix(in srgb,var(--med) 12%,transparent);padding:4px 12px;border-radius:999px}
+.nsum{margin:0;font-size:17px;max-width:68ch}
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.nc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.chip{justify-self:start;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:2px 10px;border-radius:999px}
+.nc h3{font-size:17px}
+.nc dl{margin:0;display:grid;gap:6px}
+.nc dt{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.nc dd{margin:0;font-size:14px;overflow-wrap:anywhere}
+.nc .src{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.nempty{margin:0;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:16px}
+.tnote{font-size:13px;color:var(--muted);margin:0}
+
+.revgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.rv{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:0;overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;display:grid}
+.rv img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.rv span{padding:8px 12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.btn{justify-self:center;display:inline-block;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-family:var(--display);font-weight:600;padding:10px 22px;border-radius:999px}
+.back{display:inline-block;margin-top:28px;text-decoration:none;font-weight:600}
+
+.lb{position:fixed;inset:0;background:rgba(14,26,51,.85);display:grid;place-items:center;padding:24px;z-index:20}
+.lb img{max-height:85vh;width:auto;border-radius:12px}
+.lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));border:0;background:var(--surface);color:var(--fg);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(14,26,51,.08);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.consent .in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.consent p{margin:0;font-size:13px;color:var(--fg);flex:1 1 280px}
+.consent .bt{display:flex;gap:8px}
+.consent button{font:inherit;font-size:14px;border-radius:999px;padding:6px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.consent button.ok{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:grid;gap:6px}
+@media (prefers-reduced-motion:no-preference){.lk,.rv,.pm{transition:transform .15s,border-color .15s}.lk:hover,.revgrid .rv:hover,a.pm:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5XVS3HP2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="wrap">
+  <main id="view-home">
+    <header class="hero">
+      <img class="logo" id="logo" alt="">
+      <span class="tag" id="tag"></span>
+      <h1 id="name"></h1>
+      <p id="tagline"></p>
+    </header>
+
+    <nav class="links" id="links" aria-label="ช่องทางติดต่อ"></nav>
+
+    <section id="promo" hidden>
+      <div class="sh"><h2>โปรโมชั่น</h2><a class="date" href="#promos">ดูทั้งหมด →</a></div>
+      <div class="car" id="car" aria-roledescription="carousel" aria-label="โปรโมชั่น">
+        <div class="track" id="ptrack"></div>
+        <button type="button" class="nav prev" id="pprev" aria-label="ก่อนหน้า">‹</button>
+        <button type="button" class="nav next" id="pnext" aria-label="ถัดไป">›</button>
+      </div>
+      <div class="dots" id="pdots"></div>
+    </section>
+
+    <section id="gold">
+      <div class="sh"><h2>ราคาทองคำสด</h2><span class="date">XAU/USD</span></div>
+      <div class="quote">
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {
+            "symbol": "OANDA:XAUUSD",
+            "colorTheme": "light",
+            "isTransparent": true,
+            "width": "100%",
+            "locale": "th_TH"
+          }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="sh"><h2>สรุปข่าวตลาด</h2><span class="date" id="ndate"></span></div>
+      <p class="stale" id="nstale" hidden></p>
+      <p class="nsum" id="nsum"></p>
+      <div class="ncards" id="nitems"></div>
+      <p class="tnote" id="nnote">สรุปข่าวเพื่อให้ข้อมูล ไม่ใช่คำแนะนำการลงทุน</p>
+    </section>
+
+    <section id="brief">
+      <div class="sh"><h2>ข่าวที่ต้องจับตาวันนี้</h2><span class="date" id="bdate"></span></div>
+      <div class="brief">
+        <p class="sum" id="bsum"></p>
+        <div class="watch" id="bitems"></div>
+        <span class="by" id="bby"></span>
+      </div>
+    </section>
+
+    <section id="live">
+      <div class="sh"><h2>ข่าวทองคำและตลาดล่าสุด</h2><span class="date" id="ldate"></span></div>
+      <div class="lfilters" role="group" aria-label="กรองข่าว">
+        <button type="button" data-lf="all" aria-pressed="true">ทั้งหมด</button>
+        <button type="button" data-lf="gold" aria-pressed="false">ทองคำ</button>
+        <button type="button" data-lf="macro" aria-pressed="false">เฟด/ดอลลาร์/เศรษฐกิจ</button>
+        <button type="button" data-lf="geo" aria-pressed="false">ภูมิรัฐศาสตร์/น้ำมัน</button>
+      </div>
+      <ol class="llist" id="litems"></ol>
+      <p class="tnote">หัวข่าวจาก <a href="https://www.ryt9.com/news-latest" target="_blank" rel="noopener noreferrer">ryt9.com</a> คัดเฉพาะข่าวที่เกี่ยวกับทองคำ อัปเดตทุก 15 นาที กดหัวข่าวเพื่ออ่านสรุป · ลิขสิทธิ์ข่าวเป็นของแหล่งข่าวต้นทาง</p>
+    </section>
+
+    <section id="calendar">
+      <div class="sh"><h2>ปฏิทินข่าวเศรษฐกิจ</h2><span class="date">เวลาไทย</span></div>
+      <div class="cal">
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+          {
+            "colorTheme": "light",
+            "isTransparent": true,
+            "width": "100%",
+            "height": "600",
+            "locale": "th_TH",
+            "importanceFilter": "0,1",
+            "countryFilter": "us,eu,gb,jp,au,ca,nz,ch,cn"
+          }
+          </script>
+        </div>
+      </div>
+      <p class="tnote">แสดงเฉพาะข่าวผลกระทบปานกลางและสูง ข้อมูลจาก TradingView อัปเดตอัตโนมัติ</p>
+    </section>
+
+    <section id="review">
+      <div class="sh"><h2>รีวิวจากสมาชิก</h2></div>
+      <div class="revgrid" id="rpreview"></div>
+      <a class="btn" href="#reviews">ดูรีวิวทั้งหมด →</a>
+    </section>
+  </main>
+
+  <main id="view-promos" hidden>
+    <a class="back" href="#home">← กลับหน้าหลัก</a>
+    <header class="hero">
+      <span class="tag">Promotions</span>
+      <h1>โปรโมชั่นทั้งหมด</h1>
+    </header>
+    <div class="plist" id="plist"></div>
+  </main>
+
+  <main id="view-reviews" hidden>
+    <a class="back" href="#home">← กลับหน้าหลัก</a>
+    <header class="hero">
+      <span class="tag">Member Reviews</span>
+      <h1>รีวิวจากสมาชิกในกลุ่ม</h1>
+      <p>กดที่รูปเพื่อดูขนาดใหญ่</p>
+    </header>
+    <div class="revgrid" id="rall"></div>
+  </main>
+
+  <footer>
+    <span id="copy"></span>
+    <span id="disc"></span>
+  </footer>
+</div>
+
+<div class="lb" id="lb" hidden><button class="x" type="button" id="lbx" aria-label="ปิด">×</button><img id="lbimg" alt=""></div>
+
+<script>
+// โหลดไฟล์ข้อมูลใหม่ทุกครั้ง (กันเบราว์เซอร์จำเวอร์ชันเก่า)
+function loadData(files, done){
+  let left = files.length;
+  files.forEach(f => {
+    const s = document.createElement("script");
+    s.src = f + "?v=" + Date.now();
+    s.onload = s.onerror = () => { if (--left === 0) done(); };
+    document.head.appendChild(s);
+  });
+}
+loadData(["content.js", "brief.js"], function(){
+  const S = window.SITE || {}, B = window.BRIEF || {};
+  const $ = id => document.getElementById(id);
+  const V = "?v=" + Date.now();
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ICON = {
+    line:{bg:"#06C755",t:"LINE"}, youtube:{bg:"#FF0033",t:"▶"}, tiktok:{bg:"#111",t:"TT"},
+    facebook:{bg:"#1877F2",t:"f"}, instagram:{bg:"#D62976",t:"IG"}, other:{bg:"#24345A",t:"•"}
+  };
+
+  document.title = S.name || document.title;
+  $("logo").src = S.logo ? S.logo + V : ""; $("logo").alt = S.name || "";
+  $("tag").textContent = S.tag || "";
+  $("name").textContent = S.name || "";
+  $("tagline").textContent = S.tagline || "";
+  $("copy").textContent = "© " + new Date().getFullYear() + " " + (S.name || "");
+  $("disc").textContent = S.disclaimer || "";
+
+  $("links").innerHTML = (S.links || []).map((l, i) => {
+    const ic = ICON[l.type] || ICON.other;
+    return `<a class="lk${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">
+      <i style="background:${ic.bg}">${ic.t}</i><div><strong>${esc(l.title)}</strong><small>${esc(l.detail)}</small></div><span class="arr">→</span></a>`;
+  }).join("");
+
+  $("bdate").textContent = (B.date || "") + " · เวลาไทย";
+  $("bsum").textContent = B.summary || "";
+  $("bitems").innerHTML = (B.items || []).map(it =>
+    `<div class="w ${it.level === "medium" ? "medium" : ""}"><span class="t">${esc(it.time)}</span><b>${esc(it.title)}</b><p>${esc(it.text)}</p></div>`).join("");
+  $("bby").textContent = B.updated || "";
+
+  const card = r => `<button type="button" class="rv" data-img="${esc(r.image)}${V}" aria-label="ดูรีวิว ${esc(r.caption)}"><img src="${esc(r.image)}${V}" alt="${esc(r.caption)}" loading="lazy"><span>${esc(r.caption)}</span></button>`;
+  const rv = S.reviews || [];
+  $("review").hidden = rv.length === 0;
+  $("rpreview").innerHTML = rv.slice(0, 4).map(card).join("");
+  $("rall").innerHTML = rv.map(card).join("");
+
+  const lb = $("lb");
+  document.addEventListener("click", e => {
+    const c = e.target.closest(".rv");
+    if (c) { $("lbimg").src = c.dataset.img; lb.hidden = false; $("lbx").focus(); return; }
+    if (e.target === lb || e.target.id === "lbx") lb.hidden = true;
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+
+  function route(){
+    const h = location.hash, r = h === "#reviews", p = h === "#promos" || /^#promo-\d+$/.test(h);
+    $("view-home").hidden = r || p; $("view-reviews").hidden = !r; $("view-promos").hidden = !p; lb.hidden = true;
+    if (r) scrollTo(0, 0);
+    if (p) window.showPromo && window.showPromo(h);
+  }
+  window.routePage = route;
+  addEventListener("hashchange", route); route();
+});
+
+// ===== โปรโมชั่น (data/promos.json สร้างจากโฟลเดอร์ promos/) =====
+(function(){
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const thDate = d => { const t = new Date(d + "T12:00:00+07:00"); return isNaN(t) ? d : t.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" }); };
+  const safe = u => /^https:\/\//.test(u || "") ? u : null;
+  let items = [], idx = 0, timer = null;
+
+  window.showPromo = h => {
+    scrollTo(0, 0);
+    const card = h && h !== "#promos" ? document.getElementById(h.slice(1)) : null;
+    document.querySelectorAll(".pc.hl").forEach(x => x.classList.remove("hl"));
+    if (card) { card.classList.add("hl"); setTimeout(() => card.scrollIntoView({ block: "start" }), 50); }
+  };
+
+  function lineUrl(){ const l = ((window.SITE || {}).links || [])[0]; return l && safe(l.url); }
+
+  function go(i){
+    if (!items.length) return;
+    idx = (i + items.length) % items.length;
+    const t = $("ptrack"); t.scrollTo({ left: t.clientWidth * idx, behavior: "smooth" });
+    [...$("pdots").children].forEach((d, k) => d.setAttribute("aria-current", k === idx));
+  }
+  function auto(){ clearInterval(timer); if (items.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => go(idx + 1), 5000); }
+
+  function render(){
+    const has = items.length > 0;
+    $("promo").hidden = !has;
+    if (!has) { $("plist").replaceChildren(el("p", "nempty", "ยังไม่มีโปรโมชั่นในตอนนี้")); return; }
+    const V = "?v=" + Date.now();
+    $("ptrack").replaceChildren(...items.map(p => {
+      const a = el("a", "slide"); a.href = "#" + p.id; a.setAttribute("aria-label", p.title || "ดูรายละเอียดโปรโมชั่น");
+      const bg = el("img", "bg"); bg.src = p.image + V; bg.alt = ""; bg.setAttribute("aria-hidden", "true");
+      const fg = el("img", "fg"); fg.src = p.image + V; fg.alt = p.title || "โปรโมชั่น"; fg.loading = "lazy";
+      a.append(bg, fg); return a;
+    }));
+    $("pdots").replaceChildren(...items.map((_, i) => { const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "โปร " + (i + 1)); b.onclick = () => { go(i); auto(); }; return b; }));
+    const one = items.length < 2; $("pprev").hidden = one; $("pnext").hidden = one; $("pdots").hidden = one;
+    $("plist").replaceChildren(...items.map(p => {
+      const c = el("article", "pc"); c.id = p.id;
+      const img = el("img"); img.src = p.image + V; img.alt = p.title || "โปรโมชั่น"; img.loading = "lazy";
+      if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+      const bd = el("div", "bd");
+      if (p.until) bd.append(el("span", "until", "หมดเขต " + thDate(p.until)));
+      if (p.title) bd.append(el("h3", null, p.title));
+      if (p.detail) bd.append(el("p", "det", p.detail));
+      const href = (p.button || p.url) ? (safe(p.url) || lineUrl()) : null; // ปุ่มขึ้นเฉพาะเมื่อใส่ "ปุ่ม:" หรือ "ลิงก์:" ในไฟล์ .txt
+      if (href) { const a = el("a", "cta", p.button || "ดูรายละเอียด"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; bd.append(a); }
+      c.append(img, bd); return c;
+    }));
+    go(0); auto();
+    if (/^#promo/.test(location.hash)) window.showPromo(location.hash);
+  }
+
+  $("pprev").onclick = () => { go(idx - 1); auto(); };
+  $("pnext").onclick = () => { go(idx + 1); auto(); };
+  let st; $("ptrack").addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => { const t = $("ptrack"); const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); if (i !== idx) { idx = i; [...$("pdots").children].forEach((d, k) => d.setAttribute("aria-current", k === idx)); auto(); } }, 120); });
+  $("car").addEventListener("mouseenter", () => clearInterval(timer));
+  $("car").addEventListener("mouseleave", auto);
+
+  fetch("data/promos.json?v=" + Date.now(), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(j => { items = (Array.isArray(j.items) ? j.items : []).filter(p => p && typeof p.image === "string" && /^(data\/promo-img|promos)\/[^/]+$/.test(p.image)); render(); })
+    .catch(() => { items = []; render(); });
+})();
+
+// ===== สรุปข่าวตลาด (data/news.json) =====
+(function(){
+  const $ = id => document.getElementById(id);
+  const CAT = {
+    "fed":          { label: "เฟด",          c: "#1F5FBF" },
+    "central-bank": { label: "ธนาคารกลาง",    c: "#0F6E8C" },
+    "economy":      { label: "เศรษฐกิจ",      c: "#0E7A6B" },
+    "dollar":       { label: "ดอลลาร์",       c: "#2E7D32" },
+    "tariff":       { label: "ภาษีการค้า",    c: "#9A5B13" },
+    "election":     { label: "การเมือง/เลือกตั้ง", c: "#6B3FA0" },
+    "geopolitics":  { label: "ภูมิรัฐศาสตร์",  c: "#B23A3A" },
+    "oil":          { label: "น้ำมัน",        c: "#4A4F57" }
+  };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const safeUrl = u => { try { const x = new URL(String(u)); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; } };
+  const todayTH = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const thDate = d => { const t = new Date(String(d) + "T12:00:00+07:00"); return isNaN(t) ? String(d || "") : t.toLocaleDateString("th-TH", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" }); };
+  const thTime = ts => { const t = new Date(ts); return isNaN(t) ? "" : t.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }) + " น."; };
+
+  function empty(){
+    $("ndate").textContent = "";
+    $("nsum").textContent = "";
+    $("nstale").hidden = true;
+    $("nitems").replaceChildren(el("p", "nempty", "ยังไม่มีข่าวอัปเดต"));
+  }
+
+  function render(n){
+    if (!n || !Array.isArray(n.items) || n.items.length === 0) return empty();
+    const up = n.updated ? " · อัปเดต " + thTime(n.updated) : "";
+    $("ndate").textContent = thDate(n.date) + up;
+    $("nsum").textContent = n.summary || "";
+    const stale = n.date && n.date !== todayTH();
+    $("nstale").hidden = !stale;
+    if (stale) $("nstale").textContent = "ข่าวล่าสุดจากวันที่ " + thDate(n.date);
+
+    const cards = n.items.slice(0, 12).map(it => {
+      const cat = CAT[it.category] || { label: "อื่นๆ", c: "#6B7280" };
+      const card = el("article", "nc");
+      const chip = el("span", "chip", cat.label); chip.style.setProperty("--c", cat.c);
+      const dl = el("dl");
+      if (it.what) { dl.append(el("dt", null, "เกิดอะไรขึ้น"), el("dd", null, it.what)); }
+      if (it.why)  { dl.append(el("dt", null, "ทำไมสำคัญ"),  el("dd", null, it.why)); }
+      const src = el("div", "src");
+      const url = safeUrl(it.url);
+      if (url) { const a = el("a", null, (it.source || "แหล่งข่าว") + " ↗"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; src.append(a); }
+      else if (it.source) src.append(el("span", null, it.source));
+      if (it.published) src.append(el("span", null, thDate(it.published)));
+      card.append(chip, el("h3", null, it.title || ""), dl, src);
+      return card;
+    });
+    $("nitems").replaceChildren(...cards);
+  }
+
+  fetch("data/news.json?v=" + Date.now(), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(empty);
+})();
+
+// ===== ข่าวทองคำและตลาดล่าสุด (data/live-news.json จาก ryt9 ทุก 15 นาที) =====
+(function(){
+  const $ = id => document.getElementById(id);
+  const TAG = {
+    gold:    { label: "ทองคำ",        c: "#A7801F", g: "gold" },
+    fed:     { label: "เฟด",          c: "#1F5FBF", g: "macro" },
+    central: { label: "ธนาคารกลาง",    c: "#0F6E8C", g: "macro" },
+    dollar:  { label: "ดอลลาร์/บอนด์",  c: "#2E7D32", g: "macro" },
+    economy: { label: "เศรษฐกิจ",      c: "#0E7A6B", g: "macro" },
+    tariff:  { label: "ภาษีการค้า",    c: "#9A5B13", g: "macro" },
+    uspol:   { label: "การเมืองสหรัฐฯ", c: "#6B3FA0", g: "macro" },
+    oil:     { label: "น้ำมัน",        c: "#4A4F57", g: "geo" },
+    geo:     { label: "ภูมิรัฐศาสตร์",  c: "#B23A3A", g: "geo" }
+  };
+  const SHOW = 20;
+  let data = [], filter = "all", limit = SHOW;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+  const fmt = (d, o) => new Intl.DateTimeFormat("th-TH", Object.assign({ timeZone: "Asia/Bangkok" }, o)).format(d);
+  const dayKey = d => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(d);
+
+  function draw(){
+    const list = $("litems");
+    const rows = data.filter(it => filter === "all" || (TAG[it.tag] || {}).g === filter);
+    if (!rows.length) { list.replaceChildren(el("li", "nempty", data.length ? "ยังไม่มีข่าวในหมวดนี้" : "ยังไม่มีข่าวอัปเดต")); $("lmore")?.remove(); return; }
+    const today = dayKey(new Date()), out = [];
+    let lastDay = null;
+    rows.slice(0, limit).forEach(it => {
+      const d = new Date(it.time), k = dayKey(d);
+      if (k !== lastDay && k !== today) { const sep = el("li", "sep"); sep.append(el("span", "daysep", fmt(d, { weekday: "long", day: "numeric", month: "short" }))); out.push(sep); }
+      lastDay = k;
+      const li = el("li");
+      const meta = el("div", "lm");
+      const t = TAG[it.tag] || { label: "อื่นๆ", c: "#6B7280" };
+      const chip = el("span", "chip", t.label); chip.style.setProperty("--c", t.c); meta.append(chip);
+      if (Date.now() - d < 60 * 60 * 1000) meta.append(el("span", "new", "ใหม่"));
+      const det = el("details"), sum = el("summary");
+      sum.append(el("span", "lt", fmt(d, { hour: "2-digit", minute: "2-digit" })), meta, el("span", "lh", it.title));
+      const body = el("div", "lb2");
+      body.append(el("p", null, it.summary || "ยังไม่มีข้อความสรุปสำหรับข่าวนี้"));
+      const cr = el("p", "cr", "ที่มา: " + (it.credit || "ryt9.com"));
+      if (/^https:\/\/www\.ryt9\.com\//.test(it.url)) { const a = el("a", null, "อ่านฉบับเต็ม ↗"); a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; cr.append(" · ", a); }
+      body.append(cr);
+      det.append(sum, body); li.append(det);
+      out.push(li);
+    });
+    list.replaceChildren(...out);
+    let more = $("lmore");
+    if (rows.length > limit) {
+      if (!more) { more = el("button", "lmore", "ดูข่าวเพิ่ม"); more.type = "button"; more.id = "lmore"; more.onclick = () => { limit += SHOW; draw(); }; list.after(more); }
+    } else if (more) more.remove();
+  }
+
+  function load(){
+    fetch("data/live-news.json?v=" + Date.now(), { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j => {
+        data = (Array.isArray(j.items) ? j.items : []).filter(it => it && it.title && !isNaN(new Date(it.time)));
+        const up = new Date(j.updated);
+        $("ldate").textContent = isNaN(up) ? "" : "อัปเดต " + fmt(up, { hour: "2-digit", minute: "2-digit" }) + " น.";
+        draw();
+      })
+      .catch(() => { if (!data.length) { $("ldate").textContent = ""; draw(); } });
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-lf]"); if (!b) return;
+    filter = b.dataset.lf; limit = SHOW;
+    document.querySelectorAll("[data-lf]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw();
+  });
+  load();
+  setInterval(load, 5 * 60 * 1000); // เปิดหน้าทิ้งไว้ก็ได้ข่าวใหม่เอง
+})();
+</script>
+<div class="consent" id="consent" role="region" aria-label="การใช้คุกกี้" hidden>
+  <div class="in">
+    <p>เว็บนี้ใช้คุกกี้ของ Google Analytics เพื่อนับจำนวนผู้เข้าชมและปรับปรุงเว็บ ไม่ใช้เพื่อโฆษณา</p>
+    <div class="bt"><button type="button" id="cno">ไม่ยอมรับ</button><button type="button" class="ok" id="cyes">ยอมรับ</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  let saved = null;
+  try { saved = localStorage.getItem("tr-consent"); } catch (e) {}
+  const box = document.getElementById("consent");
+  if (!saved) box.hidden = false;
+  function choose(v){
+    try { localStorage.setItem("tr-consent", v); } catch (e) {}
+    if (v === "granted") gtag("consent", "update", { analytics_storage: "granted" });
+    box.hidden = true;
+  }
+  document.getElementById("cyes").onclick = () => choose("granted");
+  document.getElementById("cno").onclick = () => choose("denied");
+})();
+</script>
+</body>
+</html>
